@@ -823,6 +823,14 @@
             max-height: calc(100vh - 80px);
             overflow-y: auto;
         }
+        .dl-subcard-full {
+            grid-column: span 2;
+        }
+        @media (max-width: 760px) {
+            .dl-subcard-full {
+                grid-column: span 1;
+            }
+        }
         .dl-subgrid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -2097,6 +2105,17 @@
                     <div class="dl-btn-circle"><i class="fa-solid fa-chevron-right"></i></div>
                 </div>
 
+                <div class="dl-subcard dl-subcard-full clickable" onclick="triggerDownload('UID Bypass')">
+                    <div class="tile-info">
+                        <div class="tile-icon-frame"><i class="fa-solid fa-user-shield"></i></div>
+                        <div class="tile-meta">
+                            <h3 style="font-size: 1.1rem;">UID Bypass</h3>
+                            <p>Anti-ban security bypass active.</p>
+                        </div>
+                    </div>
+                    <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -2759,7 +2778,8 @@
             'MSI App Player Premium Client': 'msiPlayer',
             'BlueStacks 5 Advanced Edition': 'blueStack5',
             'Free Fire Max Optimization': 'freeFireMax',
-            'Free Fire Standard Optimization': 'freeFire'
+            'Free Fire Standard Optimization': 'freeFire',
+            'UID Bypass': 'uidBypass'
         };
 
         function openModal(id) {

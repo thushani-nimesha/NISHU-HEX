@@ -271,6 +271,10 @@
                 <label>Free Fire</label>
                 <input type="url" id="downloadLink-freeFire" class="input-box clickable" placeholder="https://example.com/freefire.apk">
             </div>
+            <div class="admin-field">
+                <label>UID Bypass</label>
+                <input type="url" id="downloadLink-uidBypass" class="input-box clickable" placeholder="https://example.com/uidbypass.zip">
+            </div>
         </div>
 
         <button class="btn-gold-action clickable" id="adminSaveLinksBtn">
@@ -318,7 +322,7 @@
                 showToast("Database authentication failed.", false);
             });
 
-        const keys = ['nishuHex', 'requirements', 'msiPlayer', 'blueStack5', 'freeFireMax', 'freeFire'];
+        const keys = ['nishuHex', 'requirements', 'msiPlayer', 'blueStack5', 'freeFireMax', 'freeFire', 'uidBypass'];
 
         function showToast(message, isSuccess = true) {
             const toast = document.getElementById('toast-notification');
