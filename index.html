@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NISHU HEX | Elite Optimization</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* --- CORE DESIGN SYSTEM --- */
+        :root {
+            --bg-main: #060608;
+            --bg-card: rgba(22, 22, 26, 0.7);
+            --bg-card-hover: rgba(32, 32, 38, 0.85);
+            --gold-primary: #E5A93C;
+            --gold-bright: #FFF2A1;
+            --gold-dark: #A4731E;
+            --gold-glow: rgba(229, 169, 60, 0.25);
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+            --ios-blur: blur(30px);
+            --border-glow: rgba(229, 169, 60, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        html, body, a, button, select, input, textarea, [role="button"], .clickable {
+            cursor: none !important;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* --- TRUE GEOMETRIC HEXAGONAL BEEHIVE BACKGROUND --- */
+            background-color: #060608;
+            background-image: 
+                radial-gradient(circle at 50% -30%, rgba(229, 169, 60, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, transparent 0%, #060608 80%),
+                linear-gradient(120deg, rgba(255,255,255,0.01) 24%, rgba(229,169,60,0.04) 25%, rgba(229,169,60,0.04) 26%, transparent 27%, transparent 74%, rgba(229,169,60,0.04) 75%, rgba(229,169,60,0.04) 76%, transparent 77%),
+                linear-gradient(60deg, rgba(255,255,255,0.01) 24%, rgba(229,169,60,0.04) 25%, rgba(229,169,60,0.04) 26%, transparent 27%, transparent 74%, rgba(229,169,60,0.04) 75%, rgba(229,169,60,0.04) 76%, transparent 77%),
+                linear-gradient(0deg, transparent 49%, rgba(229,169,60,0.03) 50%, transparent 51%),
+                linear-gradient(90deg, rgba(255,255,255,0.01) 49%, rgba(229,169,60,0.03) 50%, transparent 51%);
+            background-size: 100% 100%, 100% 100%, 50px 86.6px, 50px 86.6px, 50px 86.6px, 50px 86.6px;
+            background-position: 0 0, 0 0, 0 0, 25px 43.3px, 0 0, 0 0;
+        }
+
+        /* --- WEB KIT SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, transparent, var(--gold-primary), transparent);
+            border-radius: 20px;
+        }
+
+        /* --- PREMIUM ANIMATING CURSOR --- */
+        #custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--gold-bright);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate3d(0, 0, 0) translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            box-shadow: 0 0 15px 4px var(--gold-primary);
+            transition: width 0.2s, height 0.2s;
+            will-change: transform;
+        }
+        .clickable:hover ~ #custom-cursor {
+            width: 28px;
+            height: 28px;
+            background: rgba(229, 169, 60, 0.15);
+            border: 1.5px solid var(--gold-bright);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        @media (hover: none) {
+            #custom-cursor {
+                display: none !important;
+            }
+            html, body, a, button, select, input, textarea, [role="button"], .clickable {
+                cursor: auto !important;
+            }
+        }
+
+        /* --- HIGH-TECH PRELOADER SEQUENCE --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #111 0%, #040405 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .loader-glow-ring {
+            position: relative;
+            width: 190px; height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .loader-glow-ring::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--gold-primary);
+            border-bottom-color: var(--gold-primary);
+            animation: spin 1.5s linear infinite;
+            box-shadow: 0 0 25px rgba(229, 169, 60, 0.5);
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loader-logo {
+            width: 110px;
+            height: 110px;
+            animation: pulseGlow 1.8s infinite alternate;
+        }
+        .loader-status-container {
+            width: 420px;
+        }
+        .loader-status-text {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .loader-terminal {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-family: monospace;
+            height: 20px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .ios-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .ios-bar-fill {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), var(--gold-bright));
+            box-shadow: 0 0 15px var(--gold-glow);
+            transition: width 0.1s linear;
+        }
+
+        /* --- USER BADGE --- */
+        .user-badge-container {
+            display: none; /* hidden when logged out */
+            margin-right: 15px;
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 15px;
+            background: rgba(229, 169, 60, 0.1);
+            border: 1px solid rgba(229, 169, 60, 0.4);
+            border-radius: 20px;
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(229, 169, 60, 0.2);
+            animation: pulseGlow 3s infinite alternate;
+        }
+        .ff-uid-tag {
+            background: rgba(0,0,0,0.6);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: #fff;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- AUTHENTICATION GATEWAY --- */
+        #auth-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #111 0%, #040405 100%);
+            z-index: 9000;
+            display: none; /* Initially hidden, shown by preloader */
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .auth-card {
+            background: rgba(15, 15, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 169, 60, 0.3);
+            box-shadow: 0 0 30px rgba(229, 169, 60, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+        /* Custom Scrollbar for auth card */
+        .auth-card::-webkit-scrollbar { width: 6px; }
+        .auth-card::-webkit-scrollbar-thumb { background: rgba(229, 169, 60, 0.5); border-radius: 3px; }
+        
+        .auth-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 15px auto;
+            display: block;
+            clip-path: inset(6% round 15px);
+        }
+        .auth-card-title {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        /* --- PRO NOTIFICATIONS --- */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 10, 10, 0.95);
+            border-left: 4px solid #e74c3c;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10000;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+        .toast-notification i {
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .auth-tab.active {
+            background: var(--gold-primary);
+            color: #000;
+        }
+        
+        .auth-form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .auth-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .auth-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .auth-input:focus {
+            border-color: var(--gold-primary);
+        }
+        
+        .google-auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            color: #333;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .google-auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+        }
+        .google-auth-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        #signup-form { display: none; }
+        
+        /* --- MAIN CONTENT WRAPPER --- */
+        #main-app-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* --- NAV BAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            height: 68px;
+            background: rgba(11, 11, 13, 0.5);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 100;
+        }
+        .nav-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .nav-identity img {
+            width: 24px;
+            height: 24px;
+        }
+        .nav-identity span {
+            color: var(--gold-primary);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #fff;
+        }
+
+        /* --- HERO APP INTERFACE --- */
+        .hero-welcome-badge {
+            display: none;
+            margin-bottom: 35px;
+            padding: 14px 35px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(229, 169, 60, 0.2);
+            border-radius: 40px;
+            font-size: 1.5rem;
+            color: #ddd;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+            animation: floatWelcome 4s ease-in-out infinite;
+        }
+        .hero-welcome-badge .ff-uid-tag {
+            font-size: 1.1rem;
+            padding: 5px 12px;
+        }
+        @keyframes floatWelcome {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex-grow: 1;
+        }
+        /* --- GLOBAL LOGO OVERRIDES --- */
+        img[src="logo.png"] {
+            clip-path: inset(6% round 18px);
+        }
+
+        .logo-wrapper {
+            display: inline-block;
+            margin-bottom: -10px;
+            filter: drop-shadow(0 0 25px rgba(229, 169, 60, 0.55));
+            animation: breatheLogo 3s ease-in-out infinite alternate;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.4s ease;
+            cursor: pointer;
+            will-change: transform;
+        }
+        .logo-wrapper:hover {
+            transform: scale(1.08) translateY(-5px);
+            filter: drop-shadow(0 0 45px rgba(229, 169, 60, 1));
+        }
+        .main-brand-logo {
+            width: 210px;
+            height: 210px;
+            object-fit: contain;
+            display: block;
+        }
+        @keyframes breatheLogo {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #FFF;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* --- HOMEPAGE LIVE COUNTERS RIBBON --- */
+        .live-banner-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background: rgba(20, 20, 25, 0.6);
+            border: 1px solid rgba(229, 169, 60, 0.15);
+            padding: 14px 40px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            box-shadow: inset 0 0 15px rgba(229, 169, 60, 0.03), 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .live-stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .live-stat-item strong {
+            color: #fff;
+            font-size: 1.05rem;
+        }
+        .live-stat-item i {
+            color: var(--gold-primary);
+        }
+
+        /* --- NEW MEGA SHINING DOWNLOAD BUTTON COMPONENT --- */
+        .mega-download-container {
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 30px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-mega-shine {
+            width: 100%;
+            background: linear-gradient(135deg, #A4731E 0%, #E5A93C 50%, #FFF2A1 100%);
+            background-size: 200% auto;
+            color: #000000;
+            border: none;
+            padding: 24px 40px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(229, 169, 60, 0.35), 0 0 0 1px rgba(255, 242, 161, 0.4) inset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: shineSweep 4s linear infinite;
+        }
+        .btn-mega-shine span {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-weight: 500;
+            display: block;
+            letter-spacing: 1px;
+            margin-top: 2px;
+            text-transform: none;
+        }
+        .btn-mega-shine:hover {
+            transform: scale(1.025);
+            box-shadow: 0 20px 45px rgba(229, 169, 60, 0.55);
+        }
+        .mega-download-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 20px;
+            background: rgba(229, 169, 60, 0.4);
+            z-index: -1;
+            animation: radarRipple 2s cubic-bezier(0.25, 0, 0, 1) infinite;
+        }
+        
+        @keyframes shineSweep {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes radarRipple {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.05, 1.25); opacity: 0; }
+        }
+
+        /* --- DASHBOARD TILES GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 24px;
+        }
+        .dashboard-tile {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            padding: 30px 24px;
+            text-align: left;
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .dashboard-tile:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(229, 169, 60, 0.05);
+        }
+        .tile-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .tile-icon-frame {
+            width: 44px; height: 44px;
+            background: rgba(229, 169, 60, 0.08);
+            border: 1px solid rgba(229, 169, 60, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-size: 1.15rem;
+        }
+        .tile-icon-frame img {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+        }
+        .tile-meta h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #FFF;
+        }
+        .tile-meta p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* --- TELEMETRY BARS PANEL --- */
+        .telemetry-panel {
+            width: 90%;
+            max-width: 1060px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            text-align: left;
+        }
+        .tel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .tel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tel-title i { color: var(--gold-primary); }
+        .tel-status {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tel-dot {
+            width: 6px; height: 6px;
+            background: #2ecc71;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #2ecc71;
+        }
+        .tel-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .tel-row {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            padding: 14px 18px;
+            border-radius: 12px;
+        }
+        .tel-meta-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .tel-meta-labels strong { color: #fff; font-family: monospace; }
+        .tel-track {
+            width: 100%; height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .tel-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-bright));
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: pulseBarGlow 1.5s infinite alternate;
+        }
+        @keyframes pulseBarGlow {
+            0% { box-shadow: 0 0 10px rgba(229, 169, 60, 0.4); }
+            100% { box-shadow: 0 0 25px rgba(229, 169, 60, 0.9); }
+        }
+
+        /* --- SECTION CONTROLLERS (PARTITIONS) --- */
+        .section-partition {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 169, 60, 0.3), transparent);
+            margin: 30px 0;
+        }
+
+        /* --- UNIVERSAL APP MODALS COMPONENT --- */
+        .app-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(4, 4, 5, 0.94);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .app-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: rgba(20, 20, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            width: 95%;
+            max-width: 580px;
+            padding: 36px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            transform: scale(0.94);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .app-modal.active .modal-card, 
+        .app-modal.active .contact-card,
+        .app-modal.active .dl-mega-card,
+        .app-modal.active .emu-nested-card {
+            transform: scale(1);
+        }
+        .close-btn {
+            position: absolute;
+            top: 24px; right: 24px;
+            background: none; border: none; color: #fff;
+            font-size: 1.2rem;
+            z-index: 10;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-header-block {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .modal-header-block h2 {
+            font-size: 1.4rem;
+            color: #FFF;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .modal-header-block h2 i {
+            color: var(--gold-primary);
+        }
+
+        .feature-list {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 2.2;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 6px 0;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li span.item-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feature-list li i.bullet {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+        }
+        
+        .badge-active { background: rgba(46, 204, 113, 0.12); color: #2ecc71; padding: 2px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+        .badge-soon { background: rgba(233, 142, 23, 0.12); color: #e67e22; padding: 2px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+        .badge-secure { background: rgba(52, 152, 219, 0.12); color: #3498db; padding: 2px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+        .status-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(46, 204, 113, 0.1); color: #2ecc71; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .status-dot { width: 6px; height: 6px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 8px #2ecc71; }
+
+        /* --- BIG DOWNLOAD MATRIX MODAL CARD --- */
+        .dl-mega-card {
+            background: rgba(16, 16, 20, 0.9);
+            border: 1px solid rgba(229, 169, 60, 0.25);
+            border-radius: 28px;
+            width: 95%;
+            max-width: 900px;
+            padding: 36px 28px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7), 0 0 40px var(--gold-glow);
+            transform: scale(0.94);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .dl-subgrid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .dl-subgrid.ff-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+        @media (max-width: 760px) {
+            .dl-subgrid.ff-grid {
+                grid-template-columns: 1fr;
+            }
+            .ff-nested-card { max-width: 92%; }
+        }
+        .dl-subgrid.emulator-grid {
+            grid-template-columns: 1fr;
+        }
+        .dl-subcard {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .dl-subcard:hover {
+            background: rgba(229, 169, 60, 0.04);
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .dl-subcard .tile-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .dl-subcard .tile-meta p {
+            margin-top: 4px;
+            color: var(--text-muted);
+        }
+        .dl-subcard .dl-btn-circle {
+            align-self: center;
+            margin-left: 16px;
+        }
+        .emu-subcard {
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+        }
+        .emu-card-image {
+            width: 100%;
+            min-height: 260px;
+            background: #111115;
+            overflow: hidden;
+        }
+        .emu-card-image {
+            width: 100%;
+            height: auto;
+            background: #111115;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px 12px 0 0;
+        }
+        .emu-card-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1), filter 0.35s ease;
+            transform: translateY(0);
+        }
+        .emu-card-image::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 0; bottom: 0;
+            /* stronger at top, nearly transparent near bottom so content shows through */
+            background: linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.12) 60%, rgba(10,10,12,0.04) 100%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            opacity: 0.95;
+        }
+        .emu-card-image:hover img {
+            transform: translateY(-8px) scale(1.02);
+        }
+        .emu-card-image:hover::after {
+            opacity: 0.7;
+        }
+        .dl-subcard:hover .emu-card-image img {
+            transform: scale(1.05);
+        }
+        .emu-card-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: rgba(12,12,14,0.28); /* translucent so banner shows through */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            margin-top: -64px; /* overlap the banner */
+            border-radius: 0 0 12px 12px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 -6px 18px rgba(0,0,0,0.35) inset;
+        }
+        .emu-card-content .tile-info {
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .emu-card-content .tile-meta p {
+            margin-top: 5px;
+            color: var(--text-muted);
+        }
+        .emu-card-content .dl-btn-circle {
+            margin: 0;
+        }
+        .dl-btn-circle {
+            width: 44px; height: 44px;
+            background: rgba(229, 169, 60, 0.1);
+            border: 1px solid rgba(229, 169, 60, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .dl-subcard:hover .dl-btn-circle {
+            background: var(--gold-primary);
+            color: #000;
+            box-shadow: 0 0 12px var(--gold-primary);
+        }
+
+        /* --- NESTED EMULATOR SELECTION MODAL CARD --- */
+        .emu-nested-card {
+            background: rgba(14, 14, 18, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 680px;
+            padding: 24px 20px;
+            box-shadow: 0 35px 70px rgba(0,0,0,0.8);
+            transform: scale(0.94);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .ff-nested-card {
+            max-width: 920px; /* wider modal for FF selection row layout */
+            padding: 28px 26px;
+        }
+
+        /* --- CONTACT MODAL SEPARATE RULES --- */
+        .contact-card {
+            background: rgba(20, 20, 25, 0.85);
+            border: 1px solid rgba(229, 169, 60, 0.2);
+            border-radius: 24px;
+            width: 95%;
+            max-width: 660px;
+            padding: 36px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 35px var(--gold-glow);
+            transform: scale(0.94);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 28px;
+        }
+        .contact-profile-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .contact-profile-card:hover {
+            background: rgba(229, 169, 60, 0.04);
+            border-color: var(--gold-primary);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 15px rgba(229, 169, 60, 0.1);
+        }
+        .card-banner-frame {
+            width: 100%; height: 160px;
+            position: relative;
+            background: #111115;
+            overflow: hidden;
+        }
+        .card-banner-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .contact-profile-card:hover .card-banner-frame img { transform: scale(1.05); }
+        .card-banner-frame::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 50%;
+            background: linear-gradient(to top, rgba(20, 20, 25, 1), transparent);
+        }
+        .card-body-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(20, 20, 25, 0.5);
+            text-align: left;
+        }
+        .contact-profile-card h3 {
+            color: #fff; font-size: 1.15rem; margin-bottom: 8px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .contact-profile-card h3 i { color: var(--gold-primary); font-size: 0.95rem; }
+        .contact-profile-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
+        /* Admin Console Inputs */
+        .input-box {
+            width: 100%; padding: 14px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 0.5px solid rgba(255,255,255,0.08);
+            border-radius: 12px; color: #fff; outline: none;
+            font-size: 0.9rem; margin-top: 20px; transition: all 0.3s;
+        }
+        .input-box:focus { border-color: var(--gold-primary); box-shadow: 0 0 10px var(--gold-glow); }
+        .upload-zone {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1px dashed rgba(229, 169, 60, 0.3); padding: 30px; border-radius: 14px;
+            margin: 20px 0; color: var(--text-muted); font-size: 0.85rem;
+        }
+
+        /* --- BUTTON DEPLOY PROTOCOL --- */
+        .btn-gold-action {
+            background: var(--gold-primary); color: #000; border: none; border-radius: 12px;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s;
+        }
+        .btn-gold-action:hover { background: var(--gold-bright); box-shadow: 0 0 15px var(--gold-primary); }
+
+        .admin-modal-card {
+            max-width: 680px;
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .admin-field label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .progress-modal-card {
+            background: rgba(18, 18, 22, 0.95);
+            border: 1px solid rgba(229, 169, 60, 0.24);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(229, 169, 60, 0.1);
+        }
+        .progress-bar-frame {
+            width: 100%;
+            height: 16px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-bright));
+            box-shadow: 0 0 18px rgba(229, 169, 60, 0.3);
+            transition: width 0.2s ease;
+        }
+        .downloads-sidebar {
+            position: fixed;
+            top: 0; right: -420px;
+            width: 380px;
+            height: 100vh;
+            background: rgba(12, 12, 16, 0.96);
+            border-left: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            box-shadow: -20px 0 60px rgba(0,0,0,0.65);
+            z-index: 10010;
+            padding: 28px;
+            display: none;
+            flex-direction: column;
+            gap: 22px;
+            transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .downloads-sidebar.active {
+            right: 0;
+        }
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .sidebar-micro-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .download-item-meta {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        .sidebar-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(229, 169, 60, 0.15);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .sidebar-item-name {
+            color: #fff;
+            font-weight: 700;
+        }
+        .sidebar-item-status {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .sidebar-progress-frame {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .sidebar-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-bright));
+            transition: width 0.25s ease;
+        }
+        .sidebar-progress-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .downloads-history-icon {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--gold-bright);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            z-index: 10010;
+        }
+        .downloads-history-icon:hover {
+            background: rgba(229,169,60,0.14);
+        }
+
+        /* --- PREMIUM WEB FOOTER ELEMENT --- */
+        footer {
+            width: 100%;
+            background: rgba(11, 11, 13, 0.8);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border-top: 0.5px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 40px;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        .footer-logo-side {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 0.95rem; font-weight: 600; color: var(--text-muted);
+        }
+        .footer-logo-side span { color: var(--gold-primary); }
+        .footer-copyright { font-size: 0.85rem; color: #55555c; letter-spacing: 0.3px; }
+
+        /* --- SUPPORTED PLATFORMS --- */
+        .platforms-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .platform-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .platform-badge i { color: var(--gold-primary); }
+        .platform-badge:hover {
+            background: rgba(229, 169, 60, 0.1);
+            border-color: var(--gold-primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 169, 60, 0.15);
+        }
+
+        /* --- PATCH NOTES PANEL --- */
+        .patch-notes-panel {
+            width: 90%;
+            max-width: 1060px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 60px;
+            backdrop-filter: var(--ios-blur);
+            text-align: left;
+        }
+        .patch-notes-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .patch-notes-header i { color: var(--gold-primary); }
+        .patch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .patch-item {
+            display: flex;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        .patch-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .patch-version {
+            background: rgba(229, 169, 60, 0.15);
+            color: var(--gold-bright);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            height: fit-content;
+            white-space: nowrap;
+        }
+        .patch-details h4 { color: #fff; font-size: 0.95rem; margin-bottom: 4px; }
+        .patch-details p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
+        /* --- GAME UPDATES IMAGE SHOWCASE --- */
+        .updates-image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 60px;
+        }
+        .update-img-card {
+            background: rgba(22, 22, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .update-img-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 20px rgba(229, 169, 60, 0.15);
+        }
+        .update-img-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .update-img-card:hover img {
+            transform: scale(1.05);
+        }
+        .update-img-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 24px;
+            background: linear-gradient(to top, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.6) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .update-img-overlay .badge {
+            align-self: flex-start;
+            background: var(--gold-primary);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        .update-img-overlay h3 {
+            color: #fff;
+            font-size: 1.25rem;
+        }
+
+        /* --- OB UPDATE HERO --- */
+        .ob-update-hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(135deg, rgba(22, 22, 26, 0.9), rgba(12, 12, 15, 0.95));
+            border: 1px solid rgba(229, 169, 60, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .ob-update-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(229, 169, 60, 0.1) 0%, transparent 60%);
+            animation: spin 20s linear infinite;
+        }
+        .ob-content { flex: 1; z-index: 1; text-align: left; }
+        .ob-image-wrapper { flex: 1; z-index: 1; }
+        .badge-glow {
+            display: inline-block;
+            background: var(--gold-primary);
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            box-shadow: 0 0 15px var(--gold-primary);
+        }
+        .ob-content h2 { color: #fff; font-size: 2.5rem; margin-bottom: 16px; font-weight: 700; }
+        .ob-content p { color: var(--text-muted); line-height: 1.6; margin-bottom: 30px; font-size: 1.05rem; }
+
+        /* --- FF UNIVERSE EXPLORATION --- */
+        .universe-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(45deg, #0f172a, #1e1b4b);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .universe-hero::before {
+            content: '';
+            position: absolute;
+            right: -10%; top: -20%;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .universe-content {
+            z-index: 1;
+            max-width: 600px;
+            text-align: left;
+        }
+        .universe-content h2 { color: #fff; font-size: 2.5rem; margin-bottom: 16px; font-weight: 700; }
+        .universe-content p { color: #cbd5e1; line-height: 1.6; margin-bottom: 30px; font-size: 1.05rem; }
+
+        /* --- NEW HOME SHOWCASE AND BUTTONS --- */
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .hero-subtitle span {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+        .btn-group-hero {
+            display: flex;
+            gap: 20px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+        .btn-secondary-glow {
+            background: rgba(229, 169, 60, 0.05);
+            border: 1px solid rgba(229, 169, 60, 0.3);
+            color: var(--gold-primary);
+            padding: 24px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: var(--ios-blur);
+            flex: 1;
+            max-width: 320px;
+            text-decoration: none;
+        }
+        .btn-secondary-glow:hover {
+            background: rgba(229, 169, 60, 0.15);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 25px rgba(229, 169, 60, 0.2);
+            color: #fff;
+        }
+        .home-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 90%;
+            max-width: 1060px;
+            margin-bottom: 40px;
+        }
+        .showcase-card {
+            background: linear-gradient(145deg, rgba(22, 22, 26, 0.8), rgba(12, 12, 15, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(229, 169, 60, 0.3);
+            border-radius: 20px;
+            padding: 34px 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .showcase-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 40%; height: 2px;
+            background: var(--gold-primary);
+            box-shadow: 0 0 15px var(--gold-bright);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .showcase-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(229, 169, 60, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(229, 169, 60, 0.08);
+        }
+        .showcase-card:hover::before { opacity: 1; }
+        .showcase-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 20px auto;
+            background: rgba(229, 169, 60, 0.08);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            transition: transform 0.4s ease;
+        }
+        .showcase-card:hover .showcase-icon { transform: scale(1.15) rotate(5deg); background: var(--gold-primary); color: #000; box-shadow: 0 0 20px var(--gold-primary); }
+        .showcase-card h3 { color: #fff; font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
+        .showcase-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* --- TIMING REEL ANIMATIONS --- */
+        @keyframes load { to { width: 100%; } }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px var(--gold-glow)); }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 30px var(--gold-primary)); }
+        }
+        @keyframes float {
+            50% { transform: translateY(-8px); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS (MEDIA QUERIES) --- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 15px;
+                flex-direction: column;
+                height: auto;
+                padding-top: 15px;
+                padding-bottom: 10px;
+                gap: 10px;
+            }
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                justify-content: flex-start;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-menu::-webkit-scrollbar {
+                height: 4px;
+                width: 0;
+            }
+            .nav-menu::-webkit-scrollbar-thumb {
+                background: var(--gold-primary);
+            }
+            .hero {
+                padding-top: 120px;
+            }
+            .main-brand-logo {
+                width: 160px;
+                height: 160px;
+            }
+            .live-banner-stats {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+                border-radius: 20px;
+                width: 90%;
+            }
+            .live-stat-item {
+                border-left: none !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                padding-bottom: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            .live-stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .btn-group-hero {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .btn-secondary-glow {
+                max-width: 100%;
+                padding: 18px 20px;
+                font-size: 1.05rem;
+            }
+            .home-showcase-grid, .updates-image-grid {
+                grid-template-columns: 1fr;
+            }
+            .ob-update-hero, .universe-hero {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+            .ob-content, .universe-content { text-align: center; }
+            .ob-content h2, .universe-content h2 { font-size: 1.8rem; }
+            .grid-container, .contact-grid, .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            .dl-subgrid, .dl-subgrid.ff-grid, .dl-subgrid.emulator-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-mega-shine {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+            }
+            .btn-mega-shine span {
+                font-size: 0.75rem;
+            }
+            .downloads-sidebar {
+                width: 300px;
+            }
+        }
+    </style>
+    <!-- SweetAlert2 for Professional Popups -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <div id="preloader">
+        <div class="loader-glow-ring">
+            <img src="logo.png" alt="Nishu Hex" class="loader-logo">
+        </div>
+        <div class="loader-status-container">
+            <div class="loader-status-text">
+                <span>Initializing System</span>
+                <span id="loader-percent">0%</span>
+            </div>
+            <div class="loader-terminal" id="loader-terminal">Establishing secure connection...</div>
+            <div class="ios-bar"><div class="ios-bar-fill" id="loader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast-notification">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="toast-message">Error</span>
+    </div>
+
+    <div id="auth-screen">
+        <div class="auth-card">
+            <img src="logo.png" alt="Nishu Hex Logo" class="auth-logo">
+            <h2 class="auth-card-title">Nishu Hex Login</h2>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">LOGIN</div>
+                <div class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">SIGN UP</div>
+            </div>
+
+            <div id="login-form">
+                <div class="auth-form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" class="auth-input" placeholder="Enter Email">
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="auth-input" placeholder="Enter Password">
+                </div>
+                <div style="text-align: right; margin-top: -10px; margin-bottom: 20px;">
+                    <a href="#" id="btn-forgot-password" style="color: var(--gold-primary); font-size: 0.85rem; text-decoration: none;" class="clickable">Forgot Password?</a>
+                </div>
+                <button id="btn-login-submit" class="btn-primary clickable" style="width:100%; padding: 12px;">SECURE LOGIN</button>
+            </div>
+
+            <div id="signup-form">
+                <div class="auth-form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" class="auth-input" placeholder="Enter Full Name">
+                </div>
+                <div class="auth-form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" class="auth-input" placeholder="Choose Username">
+                </div>
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" class="auth-input" placeholder="Enter Email">
+                </div>
+                <div class="auth-form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="text" id="reg-whatsapp" class="auth-input" placeholder="+1234567890">
+                </div>
+                <div class="auth-form-group">
+                    <label>Gender</label>
+                    <select id="reg-gender" class="auth-input" style="color: var(--text-muted); cursor: pointer; padding-right: 15px;">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male" style="color: #fff; background: var(--bg-card);">Male</option>
+                        <option value="Female" style="color: #fff; background: var(--bg-card);">Female</option>
+                        <option value="Other" style="color: #fff; background: var(--bg-card);">Other</option>
+                    </select>
+                </div>
+                <div class="auth-form-group">
+                    <label>Free Fire User ID</label>
+                    <input type="text" id="reg-ffuid" class="auth-input" placeholder="e.g. 12345678">
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" class="auth-input" placeholder="Create Password">
+                </div>
+                <div class="auth-form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-confirm" class="auth-input" placeholder="Confirm Password">
+                </div>
+                <button id="btn-signup-submit" class="btn-primary clickable" style="width:100%; padding: 12px;">CREATE ACCOUNT</button>
+            </div>
+
+            <div id="auth-or-divider" style="margin: 20px 0; color: var(--text-muted); font-size: 0.9rem;">OR</div>
+
+            <button id="btn-google-auth" class="google-auth-btn clickable">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                Sign in with Google
+            </button>
+            
+            <div id="reset-password-form" style="display: none; padding-top: 20px;">
+                <h3 style="color: #fff; margin-bottom: 20px; font-size: 1.2rem; text-align: center;">Create New Password</h3>
+                <div class="auth-form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" class="auth-input" placeholder="Enter new password">
+                </div>
+                <button id="btn-save-password" class="btn-primary clickable" style="width:100%; padding: 12px;">SAVE PASSWORD</button>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" class="clickable" onclick="switchAuthTab('login')" style="color: var(--gold-primary); text-decoration: none; font-size: 0.9rem;">Back to Login</a>
+                </div>
+            </div>
+
+            <div id="google-onboarding-form" style="display: none; padding-top: 20px; animation: slideIn 0.5s ease;">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="width: 60px; height: 60px; background: rgba(229, 169, 60, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; border: 1px solid var(--gold-glow);">
+                        <i class="fa-solid fa-user-shield" style="font-size: 1.8rem; color: var(--gold-primary);"></i>
+                    </div>
+                    <h3 style="color: #fff; font-size: 1.3rem; margin-bottom: 8px;">Complete Profile</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Just a few more details to secure your account.</p>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label>Gender</label>
+                    <select id="onboard-gender" class="auth-input" style="color: var(--text-muted); cursor: pointer; padding-right: 15px;">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male" style="color: #fff; background: var(--bg-card);">Male</option>
+                        <option value="Female" style="color: #fff; background: var(--bg-card);">Female</option>
+                        <option value="Other" style="color: #fff; background: var(--bg-card);">Other</option>
+                    </select>
+                </div>
+                <div class="auth-form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="text" id="onboard-whatsapp" class="auth-input" placeholder="+1234567890">
+                </div>
+                <div class="auth-form-group">
+                    <label>Free Fire User ID</label>
+                    <input type="text" id="onboard-ffuid" class="auth-input" placeholder="e.g. 12345678">
+                </div>
+                <button id="btn-complete-onboarding" class="btn-mega-shine clickable" style="width:100%; padding: 14px; margin-top: 10px; border: none; border-radius: 8px;">
+                    <div><i class="fa-solid fa-check"></i> COMPLETE & ENTER</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app-content">
+    <nav>
+        <div class="nav-identity">
+            <img src="logo.png" alt="Logo">
+            NISHU <span>HEX</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" class="clickable open-trigger" data-target="featuresModal">Features</a></li>
+            <li><a href="#" class="clickable open-trigger" data-target="stabilityModal">Stability</a></li>
+            <li><a href="#" class="clickable open-trigger" data-target="statsModal">Stats</a></li>
+            <li><a href="#" class="clickable open-trigger" data-target="termsModal">Terms</a></li>
+            <li><a href="#" class="clickable open-trigger" data-target="ownerModal">About Owner</a></li>
+            <li><a href="#" class="clickable open-trigger" data-target="contactModal">Contact</a></li>
+            <li class="user-badge-container" id="user-badge-container">
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <span id="badge-username">Agent</span>
+                    <span id="badge-uid" class="ff-uid-tag">VIP</span>
+                </div>
+            </li>
+            <li><a href="#" class="clickable" id="btn-logout" style="color: #e74c3c;">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div id="hero-welcome-message" class="hero-welcome-badge" data-aos="fade-down" data-aos-duration="1200">
+            Welcome back, <span id="hero-username" style="color: var(--gold-primary); font-weight: bold;">Agent</span> <span id="hero-uid" class="ff-uid-tag" style="margin-left: 8px;">VIP</span>
+        </div>
+        <div class="logo-wrapper" data-aos="zoom-in" data-aos-duration="1000">
+            <img src="logo.png" alt="Nishu Hex Logo" class="main-brand-logo">
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="200">Nishu Hex</h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+            The ultimate engine for elite optimization, bypassing, and multi-layer <span>security rendering</span>.
+        </p>
+
+        <div class="platforms-wrapper" data-aos="fade-up" data-aos-delay="350">
+            <div class="platform-badge"><i class="fa-brands fa-windows"></i> Windows 10/11</div>
+            <div class="platform-badge"><i class="fa-solid fa-gamepad"></i> BlueStacks 5</div>
+            <div class="platform-badge"><i class="fa-solid fa-microchip"></i> MSI Player</div>
+            <div class="platform-badge"><i class="fa-solid fa-fire"></i> Free Fire MAX</div>
+        </div>
+
+        <style>
+            @keyframes pulseGlow {
+                0% { box-shadow: 0 0 15px rgba(229, 169, 60, 0.2); border-color: rgba(229, 169, 60, 0.3); }
+                100% { box-shadow: 0 0 35px rgba(229, 169, 60, 0.7); border-color: rgba(229, 169, 60, 0.8); }
+            }
+        </style>
+        <div class="live-banner-stats" data-aos="fade-up" data-aos-delay="400" style="animation: pulseGlow 2s infinite alternate;">
+            <div class="live-stat-item">
+                <i class="fa-solid fa-users"></i> Registered Licenses: <strong id="live-licenses" style="text-shadow: 0 0 10px rgba(255,255,255,0.8);">24,850+ Users</strong>
+            </div>
+            <div class="live-stat-item" style="border-left: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1); padding: 0 24px;">
+                <i class="fa-solid fa-bolt" style="color: #2ecc71;"></i> Active Sessions: <strong id="live-sessions" style="color: #2ecc71; text-shadow: 0 0 10px #2ecc71;">4,120+ Online</strong>
+            </div>
+            <div class="live-stat-item">
+                <i class="fa-solid fa-user-shield" style="color: #3498db;"></i> Status: <strong id="live-status" style="color: #3498db; text-shadow: 0 0 10px #3498db;">Full Secure Engine</strong>
+            </div>
+        </div>
+
+        <div class="btn-group-hero" data-aos="zoom-in" data-aos-delay="500">
+            <button class="btn-mega-shine clickable" onclick="document.getElementById('bottom-download').scrollIntoView({behavior: 'smooth'})" style="flex: 1.5;">
+                <div>
+                    <i class="fa-solid fa-download"></i> DOWNLOAD FILES
+                    <span>Scroll to Download Section</span>
+                </div>
+            </button>
+            <a href="#" class="btn-secondary-glow clickable open-trigger" data-target="contactModal">
+                <i class="fa-solid fa-users"></i> JOIN COMMUNITY
+            </a>
+        </div>
+
+        <div class="home-showcase-grid">
+            <div class="showcase-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="showcase-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                <h3>Precision Calibration</h3>
+                <p>Advanced aimbot head tracking framework for unparalleled accuracy and smooth lock-ons.</p>
+            </div>
+            <div class="showcase-card" data-aos="fade-up" data-aos-delay="700">
+                <div class="showcase-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Anti-Ban Security</h3>
+                <p>Real-time emulator bypass engine and memory address encrypted randomization.</p>
+            </div>
+            <div class="showcase-card" data-aos="fade-up" data-aos-delay="800">
+                <div class="showcase-icon"><i class="fa-solid fa-ghost"></i></div>
+                <h3>Streamproof Overlay</h3>
+                <p>Zero-trace rendering that stays completely invisible to recording and streaming software.</p>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <div class="dashboard-tile clickable open-trigger" data-target="featuresModal" data-aos="fade-up" data-aos-delay="600">
+                <div class="tile-info">
+                    <div class="tile-icon-frame"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="tile-meta">
+                        <h3>Core Features</h3>
+                        <p>View modules, bypass updates, and features coming soon.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+            </div>
+            
+            <div class="dashboard-tile clickable open-trigger" data-target="stabilityModal" data-aos="fade-up" data-aos-delay="700">
+                <div class="tile-info">
+                    <div class="tile-icon-frame"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="tile-meta">
+                        <h3>System Stability & Security</h3>
+                        <p>Check engine verification, complete multi-layer security, and bypass status.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+            </div>
+
+            <div class="dashboard-tile clickable open-trigger" data-target="statsModal" data-aos="fade-up" data-aos-delay="800">
+                <div class="tile-info">
+                    <div class="tile-icon-frame"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="tile-meta">
+                        <h3>Live Telemetry & Stats</h3>
+                        <p>Monitor real-time network active loads and global player counts.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+            </div>
+
+            <div class="dashboard-tile clickable open-trigger" data-target="termsModal" data-aos="fade-up" data-aos-delay="900">
+                <div class="tile-info">
+                    <div class="tile-icon-frame"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="tile-meta">
+                        <h3>Usage Terms</h3>
+                        <p>Read standard system protocols and user compliance guidelines.</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 0.85rem;"></i>
+            </div>
+        </div>
+
+        <div class="section-partition"></div>
+
+        <div class="telemetry-panel" data-aos="fade-up" data-aos-delay="1000">
+            <div class="tel-header">
+                <div class="tel-title"><i class="fa-solid fa-server"></i> Server Fleet Metrics</div>
+                <div class="tel-status"><div class="tel-dot"></div> Operational</div>
+            </div>
+            <div class="tel-grid">
+                <div class="tel-row">
+                    <div class="tel-meta-labels"><span>Cluster Compute Load (CPU)</span><strong id="metric-cpu-text">38%</strong></div>
+                    <div class="tel-track"><div class="tel-fill" id="metric-cpu-bar" style="width: 0%;" data-target="38"></div></div>
+                </div>
+                <div class="tel-row">
+                    <div class="tel-meta-labels"><span>Memory Pool Allocation (RAM)</span><strong id="metric-ram-text">52.2 / 64 GB</strong></div>
+                    <div class="tel-track"><div class="tel-fill" id="metric-ram-bar" style="width: 0%;" data-target="81"></div></div>
+                </div>
+                <div class="tel-row">
+                    <div class="tel-meta-labels"><span>NVMe Mainframe Storage Cache</span> <strong id="metric-nvme-text">42% Available</strong></div>
+                    <div class="tel-track"><div class="tel-fill" id="metric-nvme-bar" style="width: 0%;" data-target="58"></div></div>
+                </div>
+                <div class="tel-row">
+                    <div class="tel-meta-labels"><span>Bandwidth Traffic Port Load</span><strong id="metric-net-text">20 Gbps</strong></div>
+                    <div class="tel-track"><div class="tel-fill" id="metric-net-bar" style="width: 0%;" data-target="75"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Download Section -->
+        <div id="bottom-download" style="width: 100%; max-width: 1060px; margin: 40px auto 80px; text-align: center;" data-aos="fade-up" data-aos-delay="1200">
+            <h2 style="color: #fff; margin-bottom: 25px; font-size: 2.2rem;"><i class="fa-solid fa-bolt" style="color: var(--gold-primary);"></i> Ready to Dominate?</h2>
+            <div style="display: flex; justify-content: center; padding: 0 20px;">
+                <button class="btn-mega-shine clickable open-trigger" data-target="megaDownloadModal" style="max-width: 600px; padding: 25px;">
+                    <div>
+                        <i class="fa-solid fa-download"></i> DOWNLOAD FILES
+                        <span>Optimized Build v1.0 • Select Installation Packs</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="ob-update-hero" data-aos="zoom-in" data-aos-delay="800">
+            <div class="ob-content">
+                <div class="badge-glow">LATEST PATCH</div>
+                <h2>Free Fire OB54 Update</h2>
+                <p>The highly anticipated OB54 patch is here! Featuring the new 9th Anniversary events, weapon balancing, and the all-new Mini Peak clash squad map.</p>
+                <button class="btn-mega-shine clickable open-trigger" data-target="livePatchModal" style="max-width: 250px; font-size: 1rem; padding: 15px 20px;">
+                    <div><i class="fa-solid fa-book-open"></i> READ PATCH NOTES</div>
+                </button>
+            </div>
+            <div class="ob-image-wrapper">
+                <img src="https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/20266/4a8cc15795b01871b00d843e7213cb84.jpg" alt="OB54 Update Highlights" style="width:100%; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+            </div>
+        </div>
+
+      <!-- Live Patch Notes Modal -->
+    <div class="app-modal" id="livePatchModal">
+        <div class="modal-content" style="max-width: 800px; padding: 0; overflow: hidden; background: var(--bg-card);">
+            <button class="close-btn clickable close-trigger" style="position: absolute; top: 15px; right: 15px; z-index: 10;"><i class="fa-solid fa-times"></i></button>
+            <div style="background: url('https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/20266/4a8cc15795b01871b00d843e7213cb84.jpg') center/cover; height: 300px; position: relative;">
+                <div style="position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, var(--bg-card), transparent); padding: 40px 30px 20px;">
+                    <span class="badge" style="background: var(--gold-primary); color: #000; padding: 5px 12px; border-radius: 12px; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px; display: inline-block;">OFFICIAL PATCH NOTES</span>
+                    <h2 style="color: #fff; font-size: 2.2rem; font-weight: 800;">Free Fire OB54 Update</h2>
+                </div>
+            </div>
+            <div style="padding: 30px; color: var(--text-muted); line-height: 1.8; text-align: left;">
+                <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.3rem;">9th Anniversary Events & Mini Peak</h3>
+                <p style="margin-bottom: 20px;">The OB54 update brings the highly anticipated 9th Anniversary celebrations directly to the battleground. Mini Peak makes its debut in Clash Squad mode, offering intense close-quarters combat inside a nostalgic, redesigned terrain.</p>
+                <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.3rem;">Weapon Balancing & Adjustments</h3>
+                <p style="margin-bottom: 20px;">Major changes to the SMG class include increased damage drop-off at range for the MP40 and a slight buff to the UMP's armor penetration. Assault rifles have seen recoil stabilization improvements across the board.</p>
+                <div style="background: rgba(229, 169, 60, 0.1); border-left: 3px solid var(--gold-primary); padding: 15px; border-radius: 0 8px 8px 0; color: #fff; margin-top: 30px;">
+                    <i class="fa-solid fa-circle-info" style="color: var(--gold-primary); margin-right: 10px;"></i>
+                    <h3 style="color: var(--gold-primary); margin-bottom: 10px;">Security Verification Sync</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">
+                        Note: The Hex backend securely tracks official Garena repositories and synchronizes patch note details directly to this viewer in real-time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="universe-hero" data-aos="zoom-in" data-aos-delay="850">
+            <div class="universe-content">
+                <div class="badge-glow" style="background: #a855f7; box-shadow: 0 0 15px #a855f7;">LORE & WORLD</div>
+                <h2>Explore the FF Universe</h2>
+                <p>Dive deep into the backstories, factions, and the ever-expanding lore of the Free Fire universe. Discover the true origins of your favorite characters.</p>
+                <a href="https://ff.garena.com/universe/en/" target="_blank" class="btn-mega-shine" style="max-width: 280px; font-size: 1rem; padding: 15px 20px; background: linear-gradient(90deg, #9333ea, #c026d3); border: none; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                    <div><i class="fa-solid fa-earth-americas"></i> ENTER UNIVERSE</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section-title" data-aos="fade-up" data-aos-delay="900">
+            <h2 style="color: #fff; margin-bottom: 20px; font-size: 1.5rem; text-align: left; width: 90%; max-width: 1060px; margin: 0 auto 20px auto;"><i class="fa-solid fa-rss" style="color: var(--gold-primary);"></i> Live Garena News</h2>
+        </div>
+        <div class="updates-image-grid" id="live-garena-news">
+            <div style="color: var(--text-muted); text-align: center; grid-column: 1 / -1; padding: 40px;">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--gold-primary);"></i><br><br>Syncing with official Garena servers...
+            </div>
+        </div>
+
+        <div class="patch-notes-panel" data-aos="fade-up" data-aos-delay="1100">
+            <div class="patch-notes-header"><i class="fa-solid fa-clock-rotate-left"></i> Recent System Updates</div>
+            <div class="patch-list">
+                <div class="patch-item">
+                    <div class="patch-version">v10.4.2</div>
+                    <div class="patch-details">
+                        <h4>Memory Offset Calibration</h4>
+                        <p>Updated core memory pointers to align with the latest game patch. Re-injected secure bypass modules to ensure 100% undetected status across all emulator versions.</p>
+                    </div>
+                </div>
+                <div class="patch-item">
+                    <div class="patch-version">v10.4.0</div>
+                    <div class="patch-details">
+                        <h4>Aimbot Algorithm Overhaul</h4>
+                        <p>Introduced a new bezier curve smoothing algorithm for the aim tracking. Lock-ons are now 40% more organic, significantly reducing report rates.</p>
+                    </div>
+                </div>
+                <div class="patch-item">
+                    <div class="patch-version">v10.3.5</div>
+                    <div class="patch-details">
+                        <h4>UI Engine Rewrite</h4>
+                        <p>Migrated the overlay UI to a new DirectX 11 hardware-accelerated layer for zero-impact performance drops while streaming.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="app-modal" id="megaDownloadModal">
+        <div class="dl-mega-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 10px;">
+                <img src="logo.png" alt="Icon" style="width: 54px; height: 54px; filter: drop-shadow(0 0 10px var(--gold-primary));">
+                <h2 style="font-size: 1.6rem; color: #FFF; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                    <i class="fa-solid fa-circle-down"></i> Select Distribution Pack
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Secure connection authenticated. Click any module layer below to pull files.</p>
+            </div>
+
+            <div class="dl-subgrid">
+                
+                <div class="dl-subcard clickable" onclick="triggerDownload('Panel Core Client Build')">
+                    <div class="tile-info">
+                        <div class="tile-icon-frame"><i class="fa-solid fa-folder-open"></i></div>
+                        <div class="tile-meta">
+                            <h3 style="font-size: 1.1rem;">Nishu Hex</h3>
+                            <p>PASSWORD OF THE ZIP FILE = 1 .</p>
+                        </div>
+                    </div>
+                    <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                </div>
+
+                <div class="dl-subcard clickable" onclick="triggerDownload('System Framework Requirements')">
+                    <div class="tile-info">
+                        <div class="tile-icon-frame"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="tile-meta">
+                            <h3 style="font-size: 1.1rem;">Requirements</h3>
+                            <p>DirectX, C# runtimes & dependencies.</p>
+                        </div>
+                    </div>
+                    <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                </div>
+
+                <div class="dl-subcard clickable open-trigger" data-target="emulatorSubModal">
+                    <div class="tile-info">
+                        <div class="tile-icon-frame"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="tile-meta">
+                            <h3 style="font-size: 1.1rem;">Emulator</h3>
+                            <p>AVOID GETTING RISK OF ACC BANDING.</p>
+                        </div>
+                    </div>
+                    <div class="dl-btn-circle"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+
+                <div class="dl-subcard clickable open-trigger" data-target="ffSubModal">
+                    <div class="tile-info">
+                        <div class="tile-icon-frame"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <div class="tile-meta">
+                            <h3 style="font-size: 1.1rem;">FreeFire App</h3>
+                            <p>Please Use The Apps I Provide.</p>
+                        </div>
+                    </div>
+                    <div class="dl-btn-circle"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal" id="emulatorSubModal" style="z-index: 1100;">
+        <div class="emu-nested-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 10px;">
+                <h2 style="font-size: 1.5rem; color: #FFF; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                    <i class="fa-solid fa-gamepad" style="color: var(--gold-primary);"></i> Select Emulator Target
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Optimized rendering builds customized with pre-injected anti-detection layers.</p>
+            </div>
+
+            <div class="dl-subgrid emulator-grid" style="margin-top: 25px;">
+                
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('MSI App Player Premium Client')">
+                    <div class="emu-card-image">
+                        <img src="msi.png" alt="MSI Player">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255,255,255,0.1);">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">MSI Player</h3>
+                                <p>Ultra low-latency gaming engine build.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('BlueStacks 5 Advanced Edition')">
+                    <div class="emu-card-image">
+                        <img src="bs5.png" alt="BlueStacks">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255,255,255,0.1);">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">BlueStack 5</h3>
+                                <p>High frame-rate bypass distribution v5.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal" id="ffSubModal" style="z-index: 1100;">
+        <div class="emu-nested-card ff-nested-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 10px;">
+                <h2 style="font-size: 1.5rem; color: #FFF; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                    <i class="fa-solid fa-mobile-screen-button" style="color: var(--gold-primary);"></i> Select Apps
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose between Free Fire variants for optimized builds.</p>
+            </div>
+
+            <div class="dl-subgrid ff-grid" style="margin-top: 18px;">
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('Free Fire Max Optimization')">
+                    <div class="emu-card-image">
+                        <img src="ffmax.png" alt="Free Fire Max">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame"><i class="fa-solid fa-star"></i></div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">Free Fire Max</h3>
+                                <p>Enhanced textures and FPS unlock optimizations.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('Free Fire Standard Optimization')">
+                    <div class="emu-card-image">
+                        <img src="ff.png" alt="Free Fire">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame"><i class="fa-solid fa-fire"></i></div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">Free Fire</h3>
+                                <p>Lightweight profile with core FPS improvements.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Sent Warning Modal -->
+    <div class="app-modal" id="emailSentModal" style="z-index: 2100;">
+        <div class="modal-card" style="text-align: center; max-width: 450px;">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-envelope-circle-check" style="font-size: 4rem; color: var(--gold-primary);"></i>
+            </div>
+            <h2 style="color: #fff; margin-bottom: 15px; font-size: 1.8rem;">Email Sent!</h2>
+            <p style="color: var(--text-muted); line-height: 1.6; font-size: 1rem; margin-bottom: 25px;">
+                We have dispatched a secure password reset link to your email.<br><br>
+                <strong style="color: #e74c3c; font-size: 1.1rem;"><i class="fa-solid fa-triangle-exclamation"></i> IMPORTANT:</strong><br>
+                If you don't see the email in your inbox within 2 minutes, please check your <strong>Spam or Junk folder</strong> as security filters occasionally misplace automated emails.
+            </p>
+            <button class="btn-primary clickable close-trigger" style="width: 100%; padding: 15px; font-size: 1.1rem;">I Understand</button>
+        </div>
+    </div>
+
+    <div class="app-modal" id="featuresModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-list-check"></i> Core Features</h2>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Aimbot Head (High-Precision Calibration)</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Charms Mode (Chroma-Enhanced ESP Framework)</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Female Fix Component Matrix</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Sniper Scope Optimization Module</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Sniper Switch Rapid Macro Script</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Stream Mode Ghost Overlay Mask</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="stabilityModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-shield-halved"></i> Security & Stability</h2>
+                <div class="status-badge" style="margin-top: 10px;"><div class="status-dot"></div> Operational</div>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Anti-Matchmaking Detection Filters</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Real-time Emulator Bypass Engine</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Memory Address Encrypted Randomization</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Kernel-Level Anti-Cheat Disabler</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Streamproof Overlay Zero-Trace Rendering</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="statsModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-chart-simple"></i> Live Telemetry & Stats</h2>
+            </div>
+            <ul class="feature-list">
+                <li><span class="item-text">Total Registered Licenses:</span> <span style="color: var(--gold-primary); font-weight:600;">24,850+ Users</span></li>
+                <li><span class="item-text">Current Active Sessions:</span> <span style="color: #2ecc71; font-weight:600;">4,120+ Online</span></li>
+                <li><span class="item-text">Global Network Active Nodes:</span> <span style="color: #fff; font-weight:600;">1,420 Sub-Racks</span></li>
+                <li><span class="item-text">Bypass Integrity Rating:</span> <span style="color: var(--gold-primary); font-weight:600;">99.8% Success</span></li>
+                <li><span class="item-text">Server Sync Latency Rate:</span> <span style="color: #2ecc71; font-weight:600;">14ms Response</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="termsModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-scale-balanced"></i> Usage Terms</h2>
+            </div>
+            <ul class="feature-list" style="font-size: 0.9rem; line-height: 1.8;">
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">1. Educational Boundaries</span>
+                    <span style="font-size: 0.82rem; margin-top:2px;">Modifications are strictly for personal testing, optimization studies, and educational parameters.</span>
+                </li>
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">2. Proprietary Binaries</span>
+                    <span style="font-size: 0.82rem; margin-top:2px;">Sharing or distributing modified custom application binaries without explicit verification is restricted.</span>
+                </li>
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">3. Account Liability</span>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('BlueStacks 5 Advanced Edition')">
+                    <div class="emu-card-image">
+                        <img src="bs5.png" alt="BlueStacks">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255,255,255,0.1);">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">BlueStack 5</h3>
+                                <p>High frame-rate bypass distribution v5.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal" id="ffSubModal" style="z-index: 1100;">
+        <div class="emu-nested-card ff-nested-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 10px;">
+                <h2 style="font-size: 1.5rem; color: #FFF; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                    <i class="fa-solid fa-mobile-screen-button" style="color: var(--gold-primary);"></i> Select Apps
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose between Free Fire variants for optimized builds.</p>
+            </div>
+
+            <div class="dl-subgrid ff-grid" style="margin-top: 18px;">
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('Free Fire Max Optimization')">
+                    <div class="emu-card-image">
+                        <img src="ffmax.png" alt="Free Fire Max">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame"><i class="fa-solid fa-star"></i></div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">Free Fire Max</h3>
+                                <p>Enhanced textures and FPS unlock optimizations.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+
+                <div class="dl-subcard emu-subcard clickable" onclick="triggerDownload('Free Fire Standard Optimization')">
+                    <div class="emu-card-image">
+                        <img src="ff.png" alt="Free Fire">
+                    </div>
+                    <div class="emu-card-content">
+                        <div class="tile-info">
+                            <div class="tile-icon-frame"><i class="fa-solid fa-fire"></i></div>
+                            <div class="tile-meta">
+                                <h3 style="font-size: 1.1rem;">Free Fire</h3>
+                                <p>Lightweight profile with core FPS improvements.</p>
+                            </div>
+                        </div>
+                        <div class="dl-btn-circle"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Sent Warning Modal -->
+    <div class="app-modal" id="emailSentModal" style="z-index: 2100;">
+        <div class="modal-card" style="text-align: center; max-width: 450px;">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-envelope-circle-check" style="font-size: 4rem; color: var(--gold-primary);"></i>
+            </div>
+            <h2 style="color: #fff; margin-bottom: 15px; font-size: 1.8rem;">Email Sent!</h2>
+            <p style="color: var(--text-muted); line-height: 1.6; font-size: 1rem; margin-bottom: 25px;">
+                We have dispatched a secure password reset link to your email.<br><br>
+                <strong style="color: #e74c3c; font-size: 1.1rem;"><i class="fa-solid fa-triangle-exclamation"></i> IMPORTANT:</strong><br>
+                If you don't see the email in your inbox within 2 minutes, please check your <strong>Spam or Junk folder</strong> as security filters occasionally misplace automated emails.
+            </p>
+            <button class="btn-primary clickable close-trigger" style="width: 100%; padding: 15px; font-size: 1.1rem;">I Understand</button>
+        </div>
+    </div>
+
+    <div class="app-modal" id="featuresModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-list-check"></i> Core Features</h2>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Aimbot Head (High-Precision Calibration)</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Charms Mode (Chroma-Enhanced ESP Framework)</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Female Fix Component Matrix</span>
+                    <span class="badge-active">Available</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Sniper Scope Optimization Module</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Sniper Switch Rapid Macro Script</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Stream Mode Ghost Overlay Mask</span>
+                    <span class="badge-soon">Coming Soon</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="stabilityModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-shield-halved"></i> Security & Stability</h2>
+                <div class="status-badge" style="margin-top: 10px;"><div class="status-dot"></div> Operational</div>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Anti-Matchmaking Detection Filters</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Real-time Emulator Bypass Engine</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Memory Address Encrypted Randomization</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Kernel-Level Anti-Cheat Disabler</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+                <li>
+                    <span class="item-text"><i class="fa-solid fa-circle bullet"></i> Streamproof Overlay Zero-Trace Rendering</span>
+                    <span class="badge-secure">Full Secure</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="statsModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-chart-simple"></i> Live Telemetry & Stats</h2>
+            </div>
+            <ul class="feature-list">
+                <li><span class="item-text">Total Registered Licenses:</span> <span style="color: var(--gold-primary); font-weight:600;">24,850+ Users</span></li>
+                <li><span class="item-text">Current Active Sessions:</span> <span style="color: #2ecc71; font-weight:600;">4,120+ Online</span></li>
+                <li><span class="item-text">Global Network Active Nodes:</span> <span style="color: #fff; font-weight:600;">1,420 Sub-Racks</span></li>
+                <li><span class="item-text">Bypass Integrity Rating:</span> <span style="color: var(--gold-primary); font-weight:600;">99.8% Success</span></li>
+                <li><span class="item-text">Server Sync Latency Rate:</span> <span style="color: #2ecc71; font-weight:600;">14ms Response</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="termsModal">
+        <div class="modal-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="logo.png" alt="Icon" style="width: 44px; height: 44px;">
+                <h2><i class="fa-solid fa-scale-balanced"></i> Usage Terms</h2>
+            </div>
+            <ul class="feature-list" style="font-size: 0.9rem; line-height: 1.8;">
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">1. Educational Boundaries</span>
+                    <span style="font-size: 0.82rem; margin-top:2px;">Modifications are strictly for personal testing, optimization studies, and educational parameters.</span>
+                </li>
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">2. Proprietary Binaries</span>
+                    <span style="font-size: 0.82rem; margin-top:2px;">Sharing or distributing modified custom application binaries without explicit verification is restricted.</span>
+                </li>
+                <li style="flex-direction: column; align-items: flex-start; text-align: left;">
+                    <span style="color: #fff; font-weight: 500;">3. Account Liability</span>
+                    <span style="font-size: 0.82rem; margin-top:2px;">Administration holds no structural liability for unexpected profile suspensions or developer server terminations.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="app-modal" id="ownerModal">
+        <div class="modal-card" style="max-width: 500px; text-align: center;">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-block">
+                <img src="me.jpg" alt="Nishu" style="width: 90px; height: 90px; border-radius: 50%; border: 2px solid var(--gold-primary); object-fit: cover; margin-bottom: 12px; box-shadow: 0 0 20px var(--gold-glow);">
+                <h2>Thushani Nimesha</h2>
+                <p style="color: var(--gold-primary); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; margin-top: 4px; text-transform: uppercase;">Lead Software Architect & Owner</p>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; padding: 0 10px; margin-bottom: 20px;">
+                Umm.. Ya So I'm Thushani Nimesha.I'm 20-year Right Now.... Plus, Computer Science major crushing my final year at the University of Stanford in California. Right now, I'm Learning On my last semester, and aiming to be a Game Developer in th future </p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; padding: 0 10px; margin-bottom: 20px;">
+                Soooo... I like crazy things, so if i Dream on somthing i will achieve it however so this is also one of my dream i mean to make a project like this and this is something for learning not for harsh works
+            </p>
+            <div style="display: flex; justify-content: center; gap: 16px;">
+                <span style="font-size: 0.8rem; background: rgba(255,255,255,0.03); padding: 6px 14px; border-radius: 12px; border: 0.5px solid rgba(255,255,255,0.05);"><i class="fa-solid fa-code" style="color: var(--gold-primary);"></i> Dev Of 12 Languages</span>
+                <span style="font-size: 0.8rem; background: rgba(255,255,255,0.03); padding: 6px 14px; border-radius: 12px; border: 0.5px solid rgba(255,255,255,0.05);"><i class="fa-solid fa-fingerprint" style="color: var(--gold-primary);"></i> Student Of Stanford</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal" id="contactModal">
+        <div class="contact-card">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center;">
+                <img src="logo.png" alt="Nishu" style="width: 50px; height: 50px; margin-bottom: 12px;">
+                <h2>Connect Ecosystem</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Get instant access to the core team and live communities</p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="https://wa.me/94704892148" target="_blank" class="contact-profile-card clickable">
+                    <div class="card-banner-frame">
+                        <img src="me.jpg" alt="Panel Owner">
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Panel Owner <i class="fa-solid fa-circle-check"></i></h3>
+                        <p>Connect securely with Nishu for custom builds and primary core management.</p>
+                    </div>
+                </a>
+
+                <a href="https://chat.whatsapp.com/EfVDm3eTgYcEvsVeeXoNFN" target="_blank" class="contact-profile-card clickable">
+                    <div class="card-banner-frame">
+                        <img src="logo.png" alt="Nishu Hex Community">
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Nishu Hex Community <i class="fa-solid fa-users"></i></h3>
+                        <p>Join the secure global community room for patch releases and telemetry chats.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal" id="downloadProgressModal">
+        <div class="modal-card progress-modal-card" style="max-width: 520px; padding: 34px 28px; text-align:center;">
+            <button class="close-btn clickable close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            <h2 style="margin-bottom: 14px; color:#fff;">Downloading <span id="progressItemName">Item</span>...</h2>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">Please wait while your download session initializes.</p>
+            <div class="progress-bar-frame">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:12px; color:var(--text-muted); font-size:0.9rem;">
+                <span>0%</span><span>100%</span>
+            </div>
+        </div>
+    </div>
+
+    <aside class="downloads-sidebar" id="downloadsSidebar">
+        <div class="sidebar-header">
+            <div>
+                <div class="sidebar-micro-label">Downloads</div>
+                <h3 id="sidebarItemTitle">Download Started</h3>
+            </div>
+            <button class="close-btn clickable sidebar-close-btn" id="sidebarCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sidebar-content">
+            <div class="download-item-meta">
+                <div class="sidebar-icon"><i class="fa-solid fa-download"></i></div>
+                <div>
+                    <div class="sidebar-item-name" id="sidebarItemName">Item Name</div>
+                    <div class="sidebar-item-status" id="sidebarItemStatus">Download Started</div>
+                </div>
+            </div>
+            <div class="sidebar-progress-frame">
+                <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+            </div>
+            <div class="sidebar-progress-labels">
+                <span id="sidebarProgressPercent">0%</span>
+                <span>100%</span>
+            </div>
+        </div>
+    </aside>
+
+    <button class="downloads-history-icon clickable" id="downloadsHistoryIcon" title="Downloads History">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+    </button>
+
+    <footer>
+        <div class="footer-logo-side">
+            <img src="logo.png" alt="Logo" style="width: 20px; height: 20px; object-fit: contain;">
+            NISHU <span>PANEL v10.0</span>
+        </div>
+        <div class="footer-copyright">
+            Design by Black Nishu &copy; 2026 All Rights Reserved.
+        </div>
+    </footer>
+    </div> <!-- END main-app-content -->
+    <script>
+        // Advanced Preloader Sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            const term = document.getElementById('loader-terminal');
+            const percent = document.getElementById('loader-percent');
+            const bar = document.getElementById('loader-bar-fill');
+            
+            const logs = [
+                "Establishing secure connection...",
+                "Bypassing kernel anti-cheat layers...",
+                "Injecting memory hooks...",
+                "Decrypting payload offsets...",
+                "Synchronizing with global telemetry...",
+                "System Ready."
+            ];
+            
+            let progress = 0;
+            let logIndex = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 12) + 2;
+                if (progress > 100) progress = 100;
+                
+                bar.style.width = progress + '%';
+                percent.innerText = progress + '%';
+                
+                if (progress > (logIndex + 1) * (100 / logs.length) && logIndex < logs.length - 1) {
+                    logIndex++;
+                    term.innerText = logs[logIndex];
+                }
+                
+                if (progress === 100) {
+                    clearInterval(interval);
+                    term.innerText = logs[logs.length - 1];
+                    term.style.color = "#2ecc71";
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                            
+                            if (window.appAuthReadyToUnlock) {
+                                // User is already logged in, skip auth screen
+                                const mainApp = document.getElementById('main-app-content');
+                                mainApp.style.display = 'block';
+                                setTimeout(() => {
+                                    mainApp.style.opacity = '1';
+                                    if(window.AOS) window.AOS.refresh();
+                                }, 50);
+                            } else {
+                                // Reveal auth screen instead of main app
+                                const authScreen = document.getElementById('auth-screen');
+                                authScreen.style.display = 'flex';
+                                setTimeout(() => { authScreen.style.opacity = '1'; }, 50);
+                            }
+                        }, 500);
+                    }, 600);
+                }
+            }, 150);
+        });
+
+        // Frame Motion Sync for custom cursor
+        const pointer = document.getElementById('custom-cursor');
+        let mouseX = 0, mouseY = 0;
+        let isMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isMoving) {
+                isMoving = true;
+                requestAnimationFrame(updateCursorPosition);
+            }
+        });
+
+        function updateCursorPosition() {
+            if (pointer) {
+                pointer.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+            }
+            isMoving = false;
+        }
+
+        // GLOBAL MODAL CONTROLLER SYSTEM
+        const openTriggers = document.querySelectorAll('.open-trigger');
+        const closeTriggers = document.querySelectorAll('.close-trigger');
+        const allModals = document.querySelectorAll('.app-modal');
+
+        openTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = trigger.getAttribute('data-target');
+                const targetModal = document.getElementById(targetId);
+                if (targetModal) {
+                    targetModal.classList.add('active');
+                }
+            });
+        });
+
+        closeTriggers.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.closest('.app-modal').classList.remove('active');
+            });
+        });
+
+        allModals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        const downloadProgressModal = document.getElementById('downloadProgressModal');
+        const progressItemName = document.getElementById('progressItemName');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const downloadsSidebar = document.getElementById('downloadsSidebar');
+        const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+        const downloadsHistoryIcon = document.getElementById('downloadsHistoryIcon');
+        const sidebarItemTitle = document.getElementById('sidebarItemTitle');
+        const sidebarItemName = document.getElementById('sidebarItemName');
+        const sidebarItemStatus = document.getElementById('sidebarItemStatus');
+        const sidebarProgressFill = document.getElementById('sidebarProgressFill');
+        const sidebarProgressPercent = document.getElementById('sidebarProgressPercent');
+
+        const downloadKeys = {
+            'Panel Core Client Build': 'nishuHex',
+            'System Framework Requirements': 'requirements',
+            'MSI App Player Premium Client': 'msiPlayer',
+            'BlueStacks 5 Advanced Edition': 'blueStack5',
+            'Free Fire Max Optimization': 'freeFireMax',
+            'Free Fire Standard Optimization': 'freeFire'
+        };
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        window.globalDownloadLinks = {};
+
+        function closeAllDownloadModals() {
+            closeModal('megaDownloadModal');
+            closeModal('emulatorSubModal');
+            closeModal('ffSubModal');
+        }
+
+        function getDownloadUrl(key) {
+            return window.globalDownloadLinks[key] || '';
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes) return 'Unknown';
+            const units = ['B', 'KB', 'MB', 'GB'];
+            let index = 0;
+            let value = bytes;
+            while (value >= 1024 && index < units.length - 1) {
+                value /= 1024;
+                index += 1;
+            }
+            return `${value.toFixed(1)} ${units[index]}`;
+        }
+
+        function startDownloadSequence(key, packName) {
+            const url = getDownloadUrl(key);
+            if (!url || url.trim() === '') {
+                alert('❌ No download link saved.');
+                return;
+            }
+
+            closeAllDownloadModals();
+            window.open(url, '_blank');
+        }
+
+        window.triggerDownload = function(packName) {
+            const key = downloadKeys[packName];
+            if (!key) {
+                alert(`No download path configured for ${packName}.`);
+                return;
+            }
+            startDownloadSequence(key, packName);
+        };
+
+        if(sidebarCloseBtn) {
+            sidebarCloseBtn.addEventListener('click', () => {
+                downloadsSidebar.classList.remove('active');
+            });
+        }
+        
+        loadAdminLinks();
+
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: false,
+            offset: 50,
+            duration: 800,
+        });
+
+        async function fetchGarenaNews() {
+            const container = document.getElementById('live-garena-news');
+            const fallbackHTML = `
+                <div class="update-img-card" data-aos="fade-up" data-aos-delay="900">
+                    <img src="https://official.garena.com/sg/v1/config/news_images/FreeFireGINTAMA.jpg" alt="Free Fire x GINTAMA">
+                    <div class="update-img-overlay">
+                        <div class="badge" style="background:#e74c3c; color:#fff;">Live Feed</div>
+                        <h3>Free Fire x GINTAMA</h3>
+                    </div>
+                </div>
+                <div class="update-img-card" data-aos="fade-up" data-aos-delay="1000">
+                    <img src="https://official.garena.com/sg/v1/config/news_images/FreeFireBeatCarnival.jpg" alt="Beat Carnival with DJ Alok">
+                    <div class="update-img-overlay">
+                        <div class="badge" style="background:#e74c3c; color:#fff;">Live Feed</div>
+                        <h3>Beat Carnival with DJ Alok</h3>
+                    </div>
+                </div>
+            `;
+            try {
+                const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://ff.garena.com/en/news/'));
+                if(!response.ok) throw new Error("Network error");
+                const data = await response.json();
+                
+                if(!data.contents || data.contents.includes('Cloudflare')) throw new Error("Blocked by Cloudflare");
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data.contents, 'text/html');
+                
+                const cards = doc.querySelectorAll('.news-item');
+                let html = '';
+                
+                for(let i=0; i<Math.min(2, cards.length); i++) {
+                    const card = cards[i];
+                    const titleEl = card.querySelector('.news-title');
+                    const title = titleEl ? titleEl.textContent.trim() : 'Free Fire Latest Update';
+                    
+                    let imgUrl = 'logo.png';
+                    const imgEl = card.querySelector('img');
+                    if (imgEl && imgEl.src) {
+                        imgUrl = imgEl.src;
+                    } else {
+                        const bgEl = card.querySelector('.news-img');
+                        if (bgEl && bgEl.style.backgroundImage) {
+                            const match = bgEl.style.backgroundImage.match(/url\(['"]?(.*?)['"]?\)/);
+                            if (match && match[1]) imgUrl = match[1];
+                        }
+                    }
+                    
+                    if(imgUrl.startsWith('/') || imgUrl.startsWith('.')) {
+                        imgUrl = 'https://ff.garena.com' + imgUrl.replace('./', '/');
+                    }
+                    
+                    html += `
+                        <div class="update-img-card" data-aos="fade-up" data-aos-delay="${900 + (i*100)}">
+                            <img src="${imgUrl}" alt="${title}">
+                            <div class="update-img-overlay">
+                                <div class="badge" style="background:#e74c3c; color:#fff;">Live Feed</div>
+                                <h3>${title}</h3>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                if (html !== '') {
+                    container.innerHTML = html;
+                } else {
+                    throw new Error("Parsing failed");
+                }
+            } catch (err) {
+                if(container) container.innerHTML = fallbackHTML;
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchGarenaNews();
+        });
+
+        let targetLicenses = 24850;
+        let targetSessions = 4120;
+        let currentLicenses = 0;
+        let currentSessions = 0;
+        const duration = 2000;
+        const startTime = performance.now();
+        
+        function countUp(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeProgress = progress * (2 - progress);
+            
+            currentLicenses = Math.floor(easeProgress * targetLicenses);
+            currentSessions = Math.floor(easeProgress * targetSessions);
+            
+            const lc = document.getElementById('live-licenses');
+            const ls = document.getElementById('live-sessions');
+            if(lc) lc.innerText = currentLicenses.toLocaleString() + '+ Users';
+            if(ls) ls.innerText = currentSessions.toLocaleString() + '+ Online';
+            
+            if (progress < 1) {
+                requestAnimationFrame(countUp);
+            } else {
+                currentLicenses = targetLicenses;
+                currentSessions = targetSessions;
+                startLiveFluctuations();
+            }
+        }
+        requestAnimationFrame(countUp);
+
+        function startLiveFluctuations() {
+            setInterval(() => {
+                if (Math.random() > 0.6) {
+                    currentLicenses += Math.floor(Math.random() * 3) + 1;
+                    const lc = document.getElementById('live-licenses');
+                    if(lc) lc.innerText = currentLicenses.toLocaleString() + '+ Users';
+                }
+                
+                const change = Math.floor(Math.random() * 5) - 1;
+                currentSessions += change;
+                const ls = document.getElementById('live-sessions');
+                if(ls) ls.innerText = currentSessions.toLocaleString() + '+ Online';
+            }, 3000);
+        }
+
+        setTimeout(() => {
+            const cpuBar = document.getElementById('metric-cpu-bar');
+            const ramBar = document.getElementById('metric-ram-bar');
+            const nvmeBar = document.getElementById('metric-nvme-bar');
+            const netBar = document.getElementById('metric-net-bar');
+            
+            if (cpuBar) cpuBar.style.width = cpuBar.getAttribute('data-target') + '%';
+            if (ramBar) ramBar.style.width = ramBar.getAttribute('data-target') + '%';
+            if (nvmeBar) nvmeBar.style.width = nvmeBar.getAttribute('data-target') + '%';
+            if (netBar) netBar.style.width = netBar.getAttribute('data-target') + '%';
+            
+            let cpuVal = 38;
+            let ramVal = 52.2;
+            let netVal = 20;
+            
+            setInterval(() => {
+                cpuVal = Math.min(100, Math.max(10, cpuVal + (Math.random() * 8 - 4)));
+                if (cpuBar) {
+                    cpuBar.style.width = cpuVal + '%';
+                    const ct = document.getElementById('metric-cpu-text');
+                    if(ct) ct.innerText = Math.round(cpuVal) + '%';
+                }
+                
+                ramVal = Math.min(64, Math.max(20, ramVal + (Math.random() * 2 - 1)));
+                if (ramBar) {
+                    ramBar.style.width = ((ramVal / 64) * 100) + '%';
+                    const rt = document.getElementById('metric-ram-text');
+                    if(rt) rt.innerText = ramVal.toFixed(1) + ' / 64 GB';
+                }
+                
+                netVal = Math.min(100, Math.max(5, netVal + (Math.random() * 10 - 5)));
+                if (netBar) {
+                    netBar.style.width = Math.min(100, (netVal / 100) * 100) + '%';
+                    const nt = document.getElementById('metric-net-text');
+                    if(nt) nt.innerText = Math.round(netVal) + ' Gbps';
+                }
+            }, 2500);
+        }, 500);
+
+        function switchAuthTab(tab) {
+            document.querySelector('.auth-tabs').style.display = 'flex';
+            document.getElementById('reset-password-form').style.display = 'none';
+            document.getElementById('google-onboarding-form').style.display = 'none';
+            document.getElementById('btn-google-auth').style.display = 'flex';
+            document.getElementById('auth-or-divider').style.display = 'block';
+
+            if(tab === 'login') {
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('tab-signup').classList.remove('active');
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+            } else {
+                document.getElementById('tab-signup').classList.add('active');
+                document.getElementById('tab-login').classList.remove('active');
+                document.getElementById('signup-form').style.display = 'block';
+                document.getElementById('login-form').style.display = 'none';
+            }
+        }
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyC6iUmOO3lQJrVOKLHqxwlquoFUcI2JbUA",
+            authDomain: "nishu-hex.firebaseapp.com",
+            projectId: "nishu-hex",
+            storageBucket: "nishu-hex.firebasestorage.app",
+            messagingSenderId: "680257007565",
+            appId: "1:680257007565:web:47788ef8a17e6d91611e84",
+            measurementId: "G-V4MPZ5RN7B"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        const authScreen = document.getElementById('auth-screen');
+        const mainApp = document.getElementById('main-app-content');
+        
+        function showToast(message, isSuccess = false) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = toast.querySelector('i');
+            
+            toastMsg.innerHTML = message;
+            
+            if(isSuccess) {
+                toast.style.borderLeftColor = '#2ecc71';
+                toastIcon.className = 'fa-solid fa-circle-check';
+                toastIcon.style.color = '#2ecc71';
+            } else {
+                toast.style.borderLeftColor = '#e74c3c';
+                toastIcon.className = 'fa-solid fa-circle-exclamation';
+                toastIcon.style.color = '#e74c3c';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 4000);
+        }
+        
+        function parseAuthError(err) {
+            if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+                return "Incorrect Email or Password.";
+            } else if (err.code === 'auth/email-already-in-use') {
+                return "This email is already registered.";
+            } else if (err.code === 'auth/weak-password') {
+                return "Password is too weak (minimum 6 characters).";
+            } else if (err.code === 'auth/invalid-email') {
+                return "Please enter a valid email address.";
+            } else if (err.code === 'auth/too-many-requests') {
+                return "Too many requests. Please try again later.";
+            }
+            return err.message || "Authentication failed. Please try again.";
+        }
+        
+        function unlockApplication() {
+            authScreen.style.opacity = '0';
+            setTimeout(() => {
+                authScreen.style.display = 'none';
+                mainApp.style.display = 'block';
+                setTimeout(() => {
+                    mainApp.style.opacity = '1';
+                    if (window.AOS) window.AOS.refresh();
+                }, 50);
+            }, 800);
+        }
+
+        function lockApplication() {
+            mainApp.style.opacity = '0';
+            setTimeout(() => {
+                mainApp.style.display = 'none';
+                authScreen.style.display = 'flex';
+                setTimeout(() => { authScreen.style.opacity = '1'; }, 50);
+            }, 800);
+        }
+
+        async function populateUserBadge(user) {
+            const badgeContainer = document.getElementById('user-badge-container');
+            const badgeUser = document.getElementById('badge-username');
+            const badgeUid = document.getElementById('badge-uid');
+            
+            const heroMsg = document.getElementById('hero-welcome-message');
+            const hUser = document.getElementById('hero-username');
+            const hUid = document.getElementById('hero-uid');
+            
+            let uName = user.displayName || "Agent";
+            let uUid = "Google Auth";
+            
+            try {
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    const data = userDoc.data();
+                    uName = data.username || uName;
+                    uUid = data.ffuid || "VIP Access";
+                }
+                
+                if (badgeUser) badgeUser.innerText = uName;
+                if (badgeUid) badgeUid.innerText = uUid;
+                if (badgeContainer) badgeContainer.style.display = 'block';
+                
+                if (hUser) {
+                    hUser.innerText = uName;
+                    hUid.innerText = uUid;
+                    if (heroMsg) heroMsg.style.display = 'inline-block';
+                }
+            } catch(e) {
+                console.error("Error fetching user data:", e);
+            }
+        }
+
+        let pendingGoogleUser = null;
+
+        onAuthStateChanged(auth, async (user) => {
+            const preloader = document.getElementById('preloader');
+            
+            if (user) { 
+                populateUserBadge(user);
+                
+                try {
+                    const docSnap = await getDoc(doc(db, "users", user.uid));
+                    if (!docSnap.exists()) {
+                        pendingGoogleUser = user;
+                        document.querySelector('.auth-tabs').style.display = 'none';
+                        document.getElementById('login-form').style.display = 'none';
+                        document.getElementById('signup-form').style.display = 'none';
+                        document.getElementById('btn-google-auth').style.display = 'none';
+                        document.getElementById('auth-or-divider').style.display = 'none';
+                        document.getElementById('google-onboarding-form').style.display = 'block';
+                        lockApplication();
+                        return;
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+                
+                if(preloader.style.display === 'none' || preloader.style.opacity === '0') {
+                    unlockApplication(); 
+                } else {
+                    window.appAuthReadyToUnlock = true;
+                }
+            } else { 
+                if (document.getElementById('user-badge-container')) {
+                    document.getElementById('user-badge-container').style.display = 'none';
+                }
+                window.appAuthReadyToUnlock = false;
+                
+                if(preloader.style.display === 'none' || preloader.style.opacity === '0') {
+                    lockApplication(); 
+                }
+            }
+        });
+
+        document.getElementById('btn-login-submit').addEventListener('click', () => {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            
+            if(!email || !pass) {
+                showToast("Please enter both email and password.");
+                return;
+            }
+            
+            signInWithEmailAndPassword(auth, email, pass).then(() => {
+                unlockApplication();
+            }).catch(err => {
+                showToast(parseAuthError(err));
+            });
+        });
+
+        document.getElementById('btn-forgot-password').addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            if(!email) {
+                showToast("Please enter your email address above first.");
+                return;
+            }
+            
+            sendPasswordResetEmail(auth, email).then(() => {
+                showToast("<div style='font-size: 0.95rem; line-height: 1.4;'>Password reset link sent! Please check your email inbox. If you can't find it, be sure to check your <b>Spam or Junk</b> folder.</div>", true);
+            }).catch(err => {
+                showToast(parseAuthError(err));
+            });
+        });
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const mode = urlParams.get('mode');
+        const actionCode = urlParams.get('oobCode');
+
+        if (mode === 'resetPassword' && actionCode) {
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelector('.auth-tabs').style.display = 'none';
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('signup-form').style.display = 'none';
+                document.getElementById('btn-google-auth').style.display = 'none';
+                document.getElementById('auth-or-divider').style.display = 'none';
+                
+                document.getElementById('reset-password-form').style.display = 'block';
+                
+                verifyPasswordResetCode(auth, actionCode).then((email) => {
+                    showToast("Ready to reset password for " + email, true);
+                }).catch((e) => {
+                    showToast("Invalid or expired reset link. Please request a new one.");
+                });
+            });
+        }
+
+        document.getElementById('btn-save-password').addEventListener('click', () => {
+            const newPass = document.getElementById('new-password').value;
+            if(!newPass || newPass.length < 6) {
+                showToast("Password must be at least 6 characters.");
+                return;
+            }
+            
+            confirmPasswordReset(auth, actionCode, newPass).then(() => {
+                showToast("Password has been reset successfully!", true);
+                window.history.replaceState({}, document.title, window.location.pathname);
+                switchAuthTab('login');
+            }).catch((err) => {
+                showToast(parseAuthError(err));
+            });
+        });
+
+        document.getElementById('btn-signup-submit').addEventListener('click', () => {
+            const name = document.getElementById('reg-name').value;
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const whatsapp = document.getElementById('reg-whatsapp').value;
+            const gender = document.getElementById('reg-gender').value;
+            const ffuid = document.getElementById('reg-ffuid').value;
+            const pass = document.getElementById('reg-password').value;
+            const conf = document.getElementById('reg-confirm').value;
+            
+            if(!email || !pass || !name || !gender) {
+                showToast("Please fill out all required fields.");
+                return;
+            }
+            
+            if(pass !== conf) {
+                showToast("Passwords do not match!");
+                return;
+            }
+
+            createUserWithEmailAndPassword(auth, email, pass).then(async (userCredential) => {
+                const user = userCredential.user;
+                try {
+                    await setDoc(doc(db, "users", user.uid), {
+                        fullname: name,
+                        username: username,
+                        whatsapp: whatsapp,
+                        gender: gender,
+                        ffuid: ffuid,
+                        createdAt: new Date()
+                    });
+                } catch (e) {
+                    console.error("Error writing document: ", e);
+                }
+                unlockApplication();
+            }).catch(err => {
+                showToast(parseAuthError(err));
+            });
+        });
+
+        document.getElementById('btn-google-auth').addEventListener('click', () => {
+            const provider = new GoogleAuthProvider();
+            signInWithPopup(auth, provider).catch((err) => {
+                showToast("Google Sign-In failed or cancelled.");
+            });
+        });
+
+        document.getElementById('btn-complete-onboarding').addEventListener('click', async () => {
+            if(!pendingGoogleUser) return;
+            
+            const gender = document.getElementById('onboard-gender').value;
+            const whatsapp = document.getElementById('onboard-whatsapp').value;
+            const ffuid = document.getElementById('onboard-ffuid').value;
+            
+            if(!gender || !whatsapp || !ffuid) {
+                showToast("Please complete all fields.");
+                return;
+            }
+            
+            try {
+                await setDoc(doc(db, "users", pendingGoogleUser.uid), {
+                    fullname: pendingGoogleUser.displayName || 'Google User',
+                    username: pendingGoogleUser.displayName || 'GoogleUser',
+                    whatsapp: whatsapp,
+                    gender: gender,
+                    ffuid: ffuid,
+                    createdAt: new Date()
+                });
+                
+                showToast("Profile completed!", true);
+                unlockApplication();
+            } catch (e) {
+                showToast("Error saving profile.");
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOut(auth).then(() => {
+                lockApplication();
+                showToast("Logged out successfully.", true);
+            }).catch((error) => {
+                showToast("Error logging out.");
+            });
+        });
+
+        onSnapshot(doc(db, "settings", "downloads"), (docSnap) => {
+            if (docSnap.exists()) {
+                window.globalDownloadLinks = docSnap.data();
+            }
+        });
+    </script>
+</body>
+</html>

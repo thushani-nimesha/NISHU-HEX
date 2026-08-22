@@ -1,0 +1,12 @@
+# Firebase Credentials (SENSITIVE)
+serviceAccountKey.json
+
+# Local Node modules & configuration
+node_modules/
+package-lock.json
+.gemini/
+
+# Temp files & logs
+*.log
+diff_output.txt
+correct_bottom.txt

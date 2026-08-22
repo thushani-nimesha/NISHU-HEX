@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NISHU HEX | Standalone Link Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CORE DESIGN SYSTEM --- */
+        :root {
+            --bg-main: #060608;
+            --bg-card: rgba(22, 22, 26, 0.7);
+            --bg-card-hover: rgba(32, 32, 38, 0.85);
+            --gold-primary: #E5A93C;
+            --gold-bright: #FFF2A1;
+            --gold-dark: #A4731E;
+            --gold-glow: rgba(229, 169, 60, 0.25);
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+            --ios-blur: blur(30px);
+            --border-glow: rgba(229, 169, 60, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        html, body, a, button, select, input, textarea, [role="button"], .clickable {
+            cursor: none !important;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            
+            /* --- TRUE GEOMETRIC HEXAGONAL BEEHIVE BACKGROUND --- */
+            background-color: #060608;
+            background-image: 
+                radial-gradient(circle at 50% -30%, rgba(229, 169, 60, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, transparent 0%, #060608 80%),
+                linear-gradient(120deg, rgba(255,255,255,0.01) 24%, rgba(229,169,60,0.04) 25%, rgba(229,169,60,0.04) 26%, transparent 27%, transparent 74%, rgba(229,169,60,0.04) 75%, rgba(229,169,60,0.04) 76%, transparent 77%),
+                linear-gradient(60deg, rgba(255,255,255,0.01) 24%, rgba(229,169,60,0.04) 25%, rgba(229,169,60,0.04) 26%, transparent 27%, transparent 74%, rgba(229,169,60,0.04) 75%, rgba(229,169,60,0.04) 76%, transparent 77%),
+                linear-gradient(0deg, transparent 49%, rgba(229,169,60,0.03) 50%, transparent 51%),
+                linear-gradient(90deg, rgba(255,255,255,0.01) 49%, rgba(229,169,60,0.03) 50%, transparent 51%);
+            background-size: 100% 100%, 100% 100%, 50px 86.6px, 50px 86.6px, 50px 86.6px, 50px 86.6px;
+            background-position: 0 0, 0 0, 0 0, 25px 43.3px, 0 0, 0 0;
+        }
+
+        /* --- PREMIUM ANIMATING CURSOR --- */
+        #custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--gold-bright);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate3d(0, 0, 0) translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            box-shadow: 0 0 15px 4px var(--gold-primary);
+            transition: width 0.2s, height 0.2s;
+            will-change: transform;
+        }
+        .clickable:hover ~ #custom-cursor {
+            width: 28px;
+            height: 28px;
+            background: rgba(229, 169, 60, 0.15);
+            border: 1.5px solid var(--gold-bright);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        @media (hover: none) {
+            #custom-cursor {
+                display: none !important;
+            }
+            html, body, a, button, select, input, textarea, [role="button"], .clickable {
+                cursor: auto !important;
+            }
+        }
+
+        /* --- DASHBOARD CONTAINER --- */
+        .admin-card {
+            background: rgba(20, 20, 25, 0.85);
+            backdrop-filter: var(--ios-blur);
+            -webkit-backdrop-filter: var(--ios-blur);
+            border: 1px solid rgba(229, 169, 60, 0.25);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 900px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            position: relative;
+            text-align: center;
+        }
+
+        .header-block {
+            margin-bottom: 30px;
+        }
+        .header-block img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            clip-path: inset(6% round 15px);
+            filter: drop-shadow(0 0 15px var(--gold-glow));
+        }
+        .header-block h1 {
+            font-size: 2.2rem;
+            color: #FFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header-block p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        /* --- FORM GRID --- */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            text-align: left;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .admin-field label {
+            color: var(--gold-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 0.5px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #fff;
+            outline: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .input-box:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-glow);
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* --- SAVE BUTTON --- */
+        .btn-gold-action {
+            background: var(--gold-primary);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(229, 169, 60, 0.2);
+            margin-top: 30px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .btn-gold-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(229, 169, 60, 0.4);
+            background: var(--gold-bright);
+        }
+        .btn-gold-action:active {
+            transform: translateY(0);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 10, 10, 0.95);
+            border-left: 4px solid var(--gold-primary);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10000;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+        .toast-notification i {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+        }
+        .toast-notification.success {
+            border-left-color: #2ecc71;
+        }
+        .toast-notification.success i {
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <div id="toast-notification" class="toast-notification">
+        <i class="fa-solid fa-circle-info" id="toast-icon"></i>
+        <span id="toast-message">Links Updated</span>
+    </div>
+
+    <div class="admin-card">
+        <div class="header-block">
+            <img src="logo.png" alt="Admin Logo">
+            <h1>Link Manager</h1>
+            <p>Directly manage all active download URLs without a password.</p>
+        </div>
+
+        <div class="admin-grid">
+            <div class="admin-field">
+                <label>Nishu Hex</label>
+                <input type="url" id="downloadLink-nishuHex" class="input-box clickable" placeholder="https://example.com/nishu-hex.exe">
+            </div>
+            <div class="admin-field">
+                <label>Requirements</label>
+                <input type="url" id="downloadLink-requirements" class="input-box clickable" placeholder="https://example.com/requirements.zip">
+            </div>
+            <div class="admin-field">
+                <label>MSI Player</label>
+                <input type="url" id="downloadLink-msiPlayer" class="input-box clickable" placeholder="https://example.com/msi-player.exe">
+            </div>
+            <div class="admin-field">
+                <label>BlueStack 5</label>
+                <input type="url" id="downloadLink-blueStack5" class="input-box clickable" placeholder="https://example.com/bluestack5.exe">
+            </div>
+            <div class="admin-field">
+                <label>Free Fire Max</label>
+                <input type="url" id="downloadLink-freeFireMax" class="input-box clickable" placeholder="https://example.com/freefiremax.apk">
+            </div>
+            <div class="admin-field">
+                <label>Free Fire</label>
+                <input type="url" id="downloadLink-freeFire" class="input-box clickable" placeholder="https://example.com/freefire.apk">
+            </div>
+        </div>
+
+        <button class="btn-gold-action clickable" id="adminSaveLinksBtn">
+            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> Save Links
+        </button>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC6iUmOO3lQJrVOKLHqxwlquoFUcI2JbUA",
+            authDomain: "nishu-hex.firebaseapp.com",
+            projectId: "nishu-hex",
+            storageBucket: "nishu-hex.firebasestorage.app",
+            messagingSenderId: "680257007565",
+            appId: "1:680257007565:web:47788ef8a17e6d91611e84",
+            measurementId: "G-V4MPZ5RN7B"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Disable Save button until authenticated
+        const saveBtn = document.getElementById('adminSaveLinksBtn');
+        saveBtn.disabled = true;
+        saveBtn.style.opacity = '0.5';
+
+        // Silent background login to grant Firestore write permission
+        signInWithEmailAndPassword(auth, "nishuhexowner@gmail.com", "nishu@nethu@hex")
+            .then((userCredential) => {
+                console.log("🔒 Authenticated securely in background. UID:", userCredential.user.uid);
+                saveBtn.disabled = false;
+                saveBtn.style.opacity = '1';
+                
+                // Initialize Firestore listeners after auth succeeds
+                initFirestore();
+            })
+            .catch(err => {
+                console.error("Authentication failed:", err.message);
+                showToast("Database authentication failed.", false);
+            });
+
+        const keys = ['nishuHex', 'requirements', 'msiPlayer', 'blueStack5', 'freeFireMax', 'freeFire'];
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            if (isSuccess) {
+                toast.className = 'toast-notification success show';
+                toastIcon.className = 'fa-solid fa-circle-check';
+            } else {
+                toast.className = 'toast-notification show';
+                toastIcon.className = 'fa-solid fa-circle-exclamation';
+            }
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function initFirestore() {
+            // Real-time listener to load current links
+            onSnapshot(doc(db, "settings", "downloads"), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    keys.forEach(key => {
+                        const input = document.getElementById(`downloadLink-${key}`);
+                        if (input && data[key]) {
+                            input.value = data[key];
+                        }
+                    });
+                }
+            });
+
+            // Save links to Firestore
+            saveBtn.addEventListener('click', async () => {
+                const newLinks = {};
+                keys.forEach(key => {
+                    const input = document.getElementById(`downloadLink-${key}`);
+                    if (input) {
+                        newLinks[key] = input.value.trim();
+                    }
+                });
+
+                try {
+                    await setDoc(doc(db, "settings", "downloads"), newLinks);
+                    showToast("Global download links successfully updated!", true);
+                } catch (e) {
+                    console.error(e);
+                    showToast("Error updating links.", false);
+                }
+            });
+        }
+    </script>
+
+    <script>
+        // Custom Cursor Logic
+        const pointer = document.getElementById('custom-cursor');
+        let mouseX = 0, mouseY = 0;
+        let isMoving = false;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!isMoving) {
+                isMoving = true;
+                requestAnimationFrame(updateCursorPosition);
+            }
+        });
+
+        function updateCursorPosition() {
+            if (pointer) {
+                pointer.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+            }
+            isMoving = false;
+        }
+    </script>
+</body>
+</html>
